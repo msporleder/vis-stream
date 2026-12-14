@@ -5,9 +5,11 @@ from a git repo (or anything else with a date and a schema) and visualize.
 
 Three types of visualizations: bloom, fixed-mesh, and growing-boxes.
 
+**Try it: <https://msporleder.github.io/vis-stream/>** ([demo data](https://msporleder.github.io/vis-stream/?demo))
+
 ## Use
 
-Open `index.html`. No install, no build, no server.
+Open the link above, or `index.html` from a checkout. No install, no build, no server.
 
     ./git2csv.sh /path/to/repo > repo.csv
 

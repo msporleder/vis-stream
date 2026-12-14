@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>vis-stream</title>
+<style>
+  html, body { color-scheme: dark; margin: 0; height: 100%; background: #0b0d12; color: #cbd5e1; font: 12px ui-monospace, Menlo, monospace; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+  #bar { position: fixed; top: 8px; left: 8px; display: flex; gap: 6px; align-items: center; opacity: .3; transition: opacity .2s; }
+  #bar:hover, #bar:focus-within { opacity: 1; }
+  input, select, button, label { background: #151922; color: inherit; border: 1px solid #2a3140; border-radius: 4px; font: inherit; padding: 3px 6px; }
+  #file, #dir { display: none; }
+  #foot { position: fixed; left: 12px; bottom: 10px; display: flex; align-items: center; gap: 12px; font-size: 18px; white-space: pre; }
+  #goto { background: none; border: 0; padding: 0; font-size: 18px; }
+  #hint { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; opacity: .4; font-size: 16px; }
+  #hint[hidden] { display: none; }
+</style>
+<canvas id="c"></canvas>
+<div id="bar">
+  <input id="schema" size="24" placeholder="time|actor|action|path" title="column roles, in order">
+  <input id="sep" size="1" value="/" title="path separator">
+  <input id="url" size="18" placeholder="url">
+  <label>file<input id="file" type="file" multiple></label>
+  <label title="directory of chunks, played in name order">dir<input id="dir" type="file" webkitdirectory></label>
+  <select id="layout" title="substrate"><option>boxes</option><option>bloom</option><option>fixed</option></select>
+  <input id="eps" type="range" min="0" max="12" step="0.25" value="4" title="speed: events per second ([ and ] keys)">
+  <output id="epsv" style="min-width:4em"></output>
+  <label title="attic: park idle files in the corner until they are touched again"><input id="atticOn" type="checkbox" checked>attic</label>
+  <input id="attic" type="number" min="1" value="20" style="width:3.5em" title="seconds idle before a file moves to the attic">
+  <input id="depth" type="number" min="1" value="2" style="width:2.5em" title="directory levels shown: tree depth, and attic/box grouping">
+  <button id="pause" title="pause/start (space)">❚❚</button>
+  <button id="skip" title="skip ahead 30s of playback (right arrow)">⏩</button>
+  <button id="reset">reset</button>
+  <button id="demo">demo</button>
+</div>
+<div id="hint">drop · paste · url</div>
+<div id="foot"><input id="goto" type="datetime-local" hidden title="current time (UTC); set a later one to skip ahead to it"><span id="hud"></span></div>
+<script src="vis.js"></script>
